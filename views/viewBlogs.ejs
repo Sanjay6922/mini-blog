@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Blogs</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>📖 All Blogs</h1>
+  </header>
+
+  <main>
+    <% if (blogs.length === 0) { %>
+      <p style="text-align:center; font-size:1.2rem; color:#555;">
+        No blogs found. <a href="/" class="back-btn">Write one!</a>
+      </p>
+    <% } else { %>
+      <% blogs.forEach(blog => { %>
+        <div class="blog-card">
+          <div class="blog-content">
+            <h2><%= blog.title %></h2>
+            <p><%= blog.content %></p>
+          </div>
+
+          <div class="actions">
+            <!-- Edit button -->
+            <a href="/edit-blog/<%= blog._id %>" class="edit-btn"> Edit</a>
+
+            <!-- Delete button -->
+            <form action="/delete-blog/<%= blog._id %>" method="POST">
+              <button type="submit" class="delete-btn"> Delete</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    <% } %>
+
+    <div style="text-align:center; margin-top:20px;">
+      <a href="/" class="back-btn">⬅ Back to Create Blog</a>
+    </div>
+  </main>
+
+
+</body>
+</html>
